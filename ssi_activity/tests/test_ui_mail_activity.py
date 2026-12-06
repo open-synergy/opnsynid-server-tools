@@ -6,8 +6,8 @@
 # provides ``cls.env`` in ``setUpClass``.
 from odoo.tests import HttpSavepointCase, tagged
 
-# Contacts is not a dependency of the module, so its menu may be missing; the
-# tours open the same list through the action of the menu.
+# The apps that carry the Customers menu are not dependencies of the module;
+# the tours open the same list through its action.
 START_URL = "/web#action=base.action_partner_form&view_type=list"
 
 

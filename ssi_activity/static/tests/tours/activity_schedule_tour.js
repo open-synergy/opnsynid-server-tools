@@ -10,12 +10,12 @@ odoo.define("ssi_activity.mail_activity_schedule_tour", function (require) {
             test: true,
         },
         [
-            // ── Flow 1 — Open the contact list. The Contacts app is not a
-            // dependency of the module, so its menu may not exist; the list
-            // is opened through the action of that menu (the tour url).
+            // ── Flow 1 — Open the Customers list. The apps that carry its
+            // menu are not dependencies of the module, so the list is
+            // opened through its action (the tour url).
             {
-                content: "Contacts list is displayed",
-                trigger: ".o_control_panel .breadcrumb-item.active:contains(Contacts)",
+                content: "Customers list is displayed",
+                trigger: ".o_control_panel .breadcrumb-item.active:contains(Customers)",
                 extra_trigger: ".o_list_view",
                 run: function () {
                     // Assertion only.

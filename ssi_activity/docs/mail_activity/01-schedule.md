@@ -2,7 +2,7 @@
 
 > **Module:** `ssi_activity`\
 > **Model:** `mail.activity`\
-> **Menu:** Contacts\
+> **Menu:** Customers\
 > **Actor:** any internal user
 
 ## Pre-Condition
@@ -12,7 +12,7 @@
 
 ## Flow
 
-1. Open the **Contacts** menu. The contact list is displayed.
+1. Open the **Customers** list. The list of contacts is displayed.
 2. Click the contact. The contact form is displayed.
 3. In the chatter, click the **Schedule activity** button. The **Schedule Activity**
    window appears.
