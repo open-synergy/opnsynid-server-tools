@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template
+        id="assets_backend"
+        name="ssi_activity assets"
+        inherit_id="web.assets_backend"
+    >
+        <xpath expr="." position="inside">
+            <link
+                rel="stylesheet"
+                href="/ssi_activity/static/src/components/activity/activity.scss"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_activity/static/src/models/activity/activity.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_activity/static/src/components/activity/activity.js"
+            />
+        </xpath>
+    </template>
+    <template
+        id="assets_tests"
+        name="ssi_activity assets tests"
+        inherit_id="web.assets_tests"
+    >
+        <xpath expr="." position="inside">
+            <script
+                type="text/javascript"
+                src="/ssi_activity/static/tests/tours/activity_schedule_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_activity/static/tests/tours/activity_set_priority_tour.js"
+            />
+        </xpath>
+    </template>
+    <template
+        id="qunit_suite_tests"
+        name="ssi_activity tests"
+        inherit_id="web.qunit_suite_tests"
+    >
+        <xpath expr="." position="inside">
+            <script
+                type="text/javascript"
+                src="/ssi_activity/static/tests/activity_tests.js"
+            />
+        </xpath>
+    </template>
+</odoo>

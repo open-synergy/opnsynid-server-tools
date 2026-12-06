@@ -1,0 +1,76 @@
+setup:
+  steps:
+    - step: "Create the document the activities are scheduled on"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner"
+      values:
+        name: "Activity Priority Partner"
+
+scenarios:
+  - name: "Mail Activity - Priority defaults to Low"
+    steps:
+      - step: "Schedule an activity without a priority"
+        action: "create"
+        model: "mail.activity"
+        save_as: "activity"
+        values:
+          res_model_id: "REF: base.model_res_partner"
+          res_id: "REC: partner.id"
+          activity_type_id: "REF: mail.mail_activity_data_todo"
+          summary: "Default priority"
+
+      - step: "The priority is Low"
+        action: "assert"
+        target: "activity"
+        asserts:
+          priority:
+            type: "value"
+            expected: "0"
+
+  - name: "Mail Activity - Priority can be changed"
+    steps:
+      - step: "Schedule an activity without a priority"
+        action: "create"
+        model: "mail.activity"
+        save_as: "activity"
+        values:
+          res_model_id: "REF: base.model_res_partner"
+          res_id: "REC: partner.id"
+          activity_type_id: "REF: mail.mail_activity_data_todo"
+          summary: "Changed priority"
+
+      - step: "Set the priority to Very High"
+        action: "write"
+        target: "activity"
+        values:
+          priority: "3"
+
+      - step: "The priority is Very High"
+        action: "assert"
+        target: "activity"
+        asserts:
+          priority:
+            type: "value"
+            expected: "3"
+
+  - name: "Mail Activity - Priority can be given when scheduling"
+    steps:
+      - step: "Schedule an activity with the High priority"
+        action: "create"
+        model: "mail.activity"
+        save_as: "activity"
+        values:
+          res_model_id: "REF: base.model_res_partner"
+          res_id: "REC: partner.id"
+          activity_type_id: "REF: mail.mail_activity_data_todo"
+          summary: "Given priority"
+          priority: "2"
+
+      - step: "The priority is High"
+        action: "assert"
+        target: "activity"
+        asserts:
+          priority:
+            type: "value"
+            expected: "2"
