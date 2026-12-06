@@ -1,0 +1,1 @@
+unit-test setiap-class-test-turunan-yamltransactioncase|tests/test_activity_js.py TestActivityJs memakai HttpCase -- The QUnit runner must be an HttpCase: browser_js needs the HTTP server and a headless browser, which the YAML runner base class cannot provide (P7, L-19).

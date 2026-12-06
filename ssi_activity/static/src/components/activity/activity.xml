@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-inherit="mail.Activity" t-inherit-mode="extension">
+        <xpath
+            expr="//div[hasclass('o_Activity_info')]/a[hasclass('o_Activity_detailsButton')]"
+            position="before"
+        >
+            <t t-if="activity">
+                <span class="o_Activity_priority">
+                    <t t-foreach="getPriorityStars()" t-as="star" t-key="star.value">
+                        <t t-if="activity.canWrite">
+                            <i
+                                class="o_Activity_priorityStar o-clickable fa"
+                                t-att-class="{'fa-star': star.isFull, 'fa-star-o': !star.isFull}"
+                                t-att-data-priority="star.value"
+                                t-att-title="star.title"
+                                role="img"
+                                t-on-click="_onClickPriority"
+                            />
+                        </t>
+                        <t t-else="">
+                            <i
+                                class="o_Activity_priorityStar fa"
+                                t-att-class="{'fa-star': star.isFull, 'fa-star-o': !star.isFull}"
+                                t-att-data-priority="star.value"
+                                t-att-title="star.title"
+                                role="img"
+                            />
+                        </t>
+                    </t>
+                </span>
+            </t>
+        </xpath>
+    </t>
+</templates>

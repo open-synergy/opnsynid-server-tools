@@ -1,0 +1,16 @@
+.o_Activity_priority {
+    margin-inline-end: map-get($spacers, 2);
+    white-space: nowrap;
+}
+
+.o_Activity_priorityStar {
+    color: $o-main-color-muted;
+
+    &.fa-star {
+        color: #f3cc00;
+    }
+
+    &.o-clickable {
+        cursor: pointer;
+    }
+}
