@@ -1,0 +1,76 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_activity
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_activity
+#: model:ir.model,name:ssi_activity.model_mail_activity
+msgid "Activity"
+msgstr "Aktivitas"
+
+#. module: ssi_activity
+#: model:ir.model.fields,field_description:ssi_activity.field_mail_activity__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_activity
+#. openerp-web
+#: code:addons/ssi_activity/static/src/components/activity/activity.js:0
+#: model:ir.model.fields.selection,name:ssi_activity.selection__mail_activity__priority__2
+#, python-format
+msgid "High"
+msgstr "Tinggi"
+
+#. module: ssi_activity
+#: model:ir.model.fields,field_description:ssi_activity.field_mail_activity__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_activity
+#: model:ir.model.fields,field_description:ssi_activity.field_mail_activity____last_update
+msgid "Last Modified on"
+msgstr "Terakhir diubah pada"
+
+#. module: ssi_activity
+#: model:ir.model.fields.selection,name:ssi_activity.selection__mail_activity__priority__0
+msgid "Low"
+msgstr "Rendah"
+
+#. module: ssi_activity
+#. openerp-web
+#: code:addons/ssi_activity/static/src/components/activity/activity.js:0
+#: model:ir.model.fields.selection,name:ssi_activity.selection__mail_activity__priority__1
+#, python-format
+msgid "Medium"
+msgstr "Sedang"
+
+#. module: ssi_activity
+#: model:ir.model.fields,field_description:ssi_activity.field_mail_activity__priority
+msgid "Priority"
+msgstr "Prioritas"
+
+#. module: ssi_activity
+#: model:ir.model.fields,help:ssi_activity.field_mail_activity__priority
+msgid ""
+"Priority of the activity, shown as stars. Low is the default; Very High is "
+"the most urgent."
+msgstr "Prioritas aktivitas, ditampilkan sebagai bintang. Rendah adalah bawaan; Sangat Tinggi adalah yang paling mendesak."
+
+#. module: ssi_activity
+#. openerp-web
+#: code:addons/ssi_activity/static/src/components/activity/activity.js:0
+#: model:ir.model.fields.selection,name:ssi_activity.selection__mail_activity__priority__3
+#, python-format
+msgid "Very High"
+msgstr "Sangat Tinggi"
