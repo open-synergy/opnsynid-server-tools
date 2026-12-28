@@ -5,7 +5,7 @@
 
 {
     "name": "Base Auth Mail OTP - Password Security",
-    "version": "14.0.1.0.1",
+    "version": "14.0.1.0.2",
     "summary": "Check password expiration only after the email OTP step",
     "author": "PT. Simetri Sinergi Indonesia,OpenSynergy Indonesia",
     "category": "Generic Modules/Base",

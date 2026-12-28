@@ -5,7 +5,7 @@
 
 {
     "name": "Copy/Move User From Group",
-    "version": "14.0.1.0.0",
+    "version": "14.0.1.0.1",
     "summary": "Copy or move all members of one group to another group",
     "website": "https://simetri-sinergi.id",
     "author": "OpenSynergy Indonesia, PT. Simetri Sinergi Indonesia",
