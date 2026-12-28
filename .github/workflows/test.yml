@@ -59,7 +59,7 @@ jobs:
         run: oca_install_addons
         env:
           PIP_INDEX_URL: https://pypi.org/simple
-          PIP_EXTRA_INDEX_URL: https://${{ secrets.SSI_PYPI_USER }}:${{ secrets.SSI_PYPI_PASSWORD }}@osmium.simetri-sinergi.biz.id/simple/
+          PIP_EXTRA_INDEX_URL: https://${{ secrets.SSI_PYPI_USER }}:${{ secrets.SSI_PYPI_PASSWORD }}@lumbung.undagi.io/simple/
       - name: Pre-install chart of accounts
         # Memasang l10n_generic_coa ke DB test SEBELUM `oca_init_test_database`.
         # Saat modul ini berstatus `to install`, pemeriksaan `to_install_l10n`
