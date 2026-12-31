@@ -1,0 +1,65 @@
+scenarios:
+  - name: "Copy roles replaces the roles of the target user"
+    steps:
+      - step: "Create the first source role"
+        action: "create"
+        model: "res.users.role"
+        save_as: "role_a"
+        values:
+          name: "Copy Role Test A"
+          implied_ids: [[4, "REF: base.group_user"]]
+      - step: "Create the second source role"
+        action: "create"
+        model: "res.users.role"
+        save_as: "role_b"
+        values:
+          name: "Copy Role Test B"
+          implied_ids: [[4, "REF: base.group_user"]]
+      - step: "Create the role the target has before copying"
+        action: "create"
+        model: "res.users.role"
+        save_as: "role_old"
+        values:
+          name: "Copy Role Test Old"
+          implied_ids: [[4, "REF: base.group_user"]]
+      - step: "Create the source user with two roles"
+        action: "create"
+        model: "res.users"
+        save_as: "source"
+        context:
+          no_reset_password: true
+        values:
+          name: "Copy Role Source User"
+          login: "copy_role_source@example.com"
+          role_line_ids:
+            - [0, 0, {role_id: "REC: role_a.id"}]
+            - [0, 0, {role_id: "REC: role_b.id"}]
+      - step: "Create the target user with another role"
+        action: "create"
+        model: "res.users"
+        save_as: "target"
+        context:
+          no_reset_password: true
+        values:
+          name: "Copy Role Target User"
+          login: "copy_role_target@example.com"
+          role_line_ids:
+            - [0, 0, {role_id: "REC: role_old.id"}]
+      - step: "Copy the source roles to the target"
+        action: "wizard"
+        model: "base.copy_user_role"
+        target: "target"
+        values:
+          user_id: "REC: source.id"
+        method: "copy_role"
+      - step: "Assert the target has exactly the source roles"
+        action: "assert"
+        target: "target"
+        refresh: true
+        asserts:
+          role_ids:
+            type: "o2m"
+            check: "exact"
+            expected_records:
+              - "REC: role_a"
+              - "REC: role_b"

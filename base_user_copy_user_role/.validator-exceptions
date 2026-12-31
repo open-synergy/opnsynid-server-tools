@@ -1,0 +1,1 @@
+module name-wizard-tanpa-notasi-titik|wizards/base_copy_user_role.py: _name 'base.copy_user_role' memakai notasi titik -- Legacy _name, renaming it would change the table and XML IDs in use.

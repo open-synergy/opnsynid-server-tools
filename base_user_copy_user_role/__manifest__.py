@@ -8,10 +8,11 @@
     "author": "PT. Simetri Sinergi Indonesia,OpenSynergy Indonesia",
     "category": "Generic Modules/Base",
     "website": "https://simetri-sinergi.id",
-    "depends": ["base_user_role"],
+    "depends": ["base_user_role", "web_tour"],
     "data": [
+        "security/ir_model_access/base_copy_user_role.xml",
+        "templates/assets.xml",
         "wizards/base_copy_user_role.xml",
-        "security/ir.model.access.csv",
     ],
     "installable": True,
     "license": "AGPL-3",
