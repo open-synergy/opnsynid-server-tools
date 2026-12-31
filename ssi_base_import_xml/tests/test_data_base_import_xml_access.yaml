@@ -34,4 +34,6 @@ scenarios:
         action: "assert"
         target: "wizard"
         asserts:
-          model_name: "res.partner"
+          model_name:
+            type: "value"
+            expected: "res.partner"
