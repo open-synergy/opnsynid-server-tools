@@ -15,6 +15,22 @@ msgstr ""
 "Language: id\n"
 
 #. module: base_custom_system_parameter
+#: code:addons/base_custom_system_parameter/models/base_custom_system_parameter.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save custom system parameter\n"
+"Database ID: %s\n"
+"Problem: Key must be unique\n"
+"Solution: Use another key or edit the existing parameter\n"
+msgstr ""
+"\n"
+"Konteks: Simpan parameter sistem kustom\n"
+"ID Basis Data: %s\n"
+"Masalah: Kunci harus unik\n"
+"Solusi: Gunakan kunci lain atau ubah parameter yang sudah ada\n"
+
+#. module: base_custom_system_parameter
 #: model:ir.model,name:base_custom_system_parameter.model_base_custom_system_parameter
 msgid "Base Custom System Parameter"
 msgstr ""
@@ -49,11 +65,6 @@ msgstr ""
 #. module: base_custom_system_parameter
 #: model:ir.model.fields,field_description:base_custom_system_parameter.field_base_custom_system_parameter__key
 msgid "Key"
-msgstr ""
-
-#. module: base_custom_system_parameter
-#: model:ir.model.constraint,message:base_custom_system_parameter.constraint_base_custom_system_parameter_key_uniq
-msgid "Key must be unique."
 msgstr ""
 
 #. module: base_custom_system_parameter

@@ -1,6 +1,6 @@
 # Copyright 2023 OpenSynergy Indonesia
 # Copyright 2023 PT. Simetri Sinergi Indonesia
-# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 # pylint: disable=locally-disabled, manifest-required-author
 
 {
@@ -9,12 +9,13 @@
     "author": "PT. Simetri Sinergi Indonesia,OpenSynergy Indonesia",
     "category": "Generic Modules/Base",
     "website": "https://simetri-sinergi.id",
-    "depends": ["base"],
+    "depends": ["base", "web_tour"],
     "data": [
+        "templates/assets.xml",
         "security/ir.model.access.csv",
         "views/base_custom_system_parameter_views.xml",
     ],
     "installable": True,
     "application": False,
-    "license": "LGPL-3",
+    "license": "AGPL-3",
 }
