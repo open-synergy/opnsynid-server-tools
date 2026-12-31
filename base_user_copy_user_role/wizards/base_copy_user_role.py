@@ -7,7 +7,14 @@ from lxml import etree
 from odoo import api, fields, models
 
 
-class WizardBaseCopyUserRole(models.TransientModel):
+class BaseCopyUserRole(models.TransientModel):
+    """Copy the role lines of one user to the selected users.
+
+    Opened from the *Action* menu of ``res.users``. The selected records
+    (``active_ids``) are the targets and ``user_id`` is the source. Every
+    existing role line of a target is replaced by the source's role lines.
+    """
+
     _name = "base.copy_user_role"
     _description = "Copy User Role"
 
@@ -17,6 +24,17 @@ class WizardBaseCopyUserRole(models.TransientModel):
     def fields_view_get(
         self, view_id=None, view_type="form", toolbar=False, submenu=False
     ):
+        """Exclude the target users from the ``user_id`` choices.
+
+        Overridden so the form cannot offer one of the selected users
+        (``active_ids`` in context) as the source of its own roles.
+
+        :param view_id: id of the view to read
+        :param view_type: type of the view to read
+        :param toolbar: whether to include the toolbar actions
+        :param submenu: unused, kept for the core signature
+        :return: dict describing the view, with the patched ``arch``
+        """
         res = super().fields_view_get(
             view_id=view_id, view_type=view_type, toolbar=toolbar, submenu=submenu
         )
@@ -29,6 +47,14 @@ class WizardBaseCopyUserRole(models.TransientModel):
         return res
 
     def copy_role(self):
+        """Replace the role lines of the selected users with the source's.
+
+        The users in ``active_ids`` first lose all their role lines, then
+        receive a copy of each role line of ``user_id``, including its
+        validity dates.
+
+        :return: action closing the wizard dialog
+        """
         self.ensure_one()
 
         obj_user = self.env["res.users"]

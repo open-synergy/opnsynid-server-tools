@@ -10,6 +10,16 @@ This Module allows the administrator to copy user role from one user to many use
 
 This Module created a wizard that can be role on "Action" button in Settings > Users > Users & Companies.
 
+Work Instruction
+================
+
+
+User
+----
+
+* `Copy User Role <docs/res_users/01-copy-user-role.html>`_
+
+
 Installation
 ============
 
