@@ -10,7 +10,16 @@ from lxml import etree
 from odoo import _, fields, models
 
 
-class BaseImportXML(models.TransientModel):
+class BaseImportXml(models.TransientModel):
+    """Wizard that creates or updates records from an uploaded XML file.
+
+    Every ``record`` element of the file targets the model the wizard was
+    opened for, unless it carries its own ``model`` attribute. The ``id``
+    attribute is stored as an ``__export__`` external identifier, so that
+    importing the same file again updates the record instead of creating a
+    new one. The result summary is written back on the wizard.
+    """
+
     _name = "base_import_xml"
     _description = "Import Data from XML"
 
@@ -30,6 +39,14 @@ class BaseImportXML(models.TransientModel):
     )
 
     def action_import(self):
+        """Import the uploaded XML file and report the outcome.
+
+        The target model is ``model_name``, or the ``active_model`` of the
+        context. Failures are reported in ``error_message`` rather than
+        raised.
+
+        :return: action that reopens this wizard with the result
+        """
         self.ensure_one()
         model_name = self.model_name or self.env.context.get("active_model")
 
@@ -208,6 +225,10 @@ class BaseImportXML(models.TransientModel):
             return True, False
 
     def _reopen(self):
+        """Build the action that shows this wizard again in a dialog.
+
+        :return: window action opening the current wizard record
+        """
         return {
             "type": "ir.actions.act_window",
             "res_model": self._name,

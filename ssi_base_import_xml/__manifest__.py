@@ -10,10 +10,10 @@
     "author": "PT. Simetri Sinergi Indonesia,OpenSynergy Indonesia",
     "category": "Generic Modules/Base",
     "website": "https://simetri-sinergi.id",
-    "depends": ["base_import", "web"],
+    "depends": ["base_import", "web", "web_tour"],
     "data": [
-        "security/ir.model.access.csv",
-        "wizards/ssi_base_import_xml.xml",
+        "security/ir_model_access/base_import_xml.xml",
+        "wizards/base_import_xml.xml",
         "templates/assets.xml",
     ],
     "qweb": ["static/src/xml/import_xml.xml"],

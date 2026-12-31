@@ -12,4 +12,16 @@
             />
         </xpath>
     </template>
+    <template
+        id="ssi_base_import_xml_assets_tests"
+        name="Import XML tours"
+        inherit_id="web.assets_tests"
+    >
+        <xpath expr="." position="inside">
+            <script
+                src="/ssi_base_import_xml/static/tests/tours/base_import_xml_tour.js"
+                type="text/javascript"
+            />
+        </xpath>
+    </template>
 </odoo>
