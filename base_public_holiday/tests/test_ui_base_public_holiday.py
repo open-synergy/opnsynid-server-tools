@@ -15,7 +15,7 @@ class TestUiBasePublicHoliday(HttpSavepointCase):
         super().setUpClass()
         country_model = cls.env["res.country"]
         holiday_model = cls.env["base.public.holiday"]
-        country_model.create({"name": "Tourland Create", "code": "QA"})
+        country_model.create({"name": "Tourland Create", "code": "XA"})
         cls.country_edit = country_model.create({"name": "Tourland Edit", "code": "QB"})
         cls.country_delete = country_model.create(
             {"name": "Tourland Delete", "code": "QC"}
