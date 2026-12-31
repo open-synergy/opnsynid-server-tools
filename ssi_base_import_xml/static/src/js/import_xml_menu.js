@@ -3,6 +3,7 @@ odoo.define("ssi_base_import_xml.ImportXmlButton", function (require) {
 
     const core = require("web.core");
     const session = require("web.session");
+    const webClient = require("web.web_client");
 
     // Require ControlPanel to ensure it is loaded first so the qweb
     // template extension (which injects the button into ControlPanel) is applied.
@@ -17,7 +18,7 @@ odoo.define("ssi_base_import_xml.ImportXmlButton", function (require) {
             if (!ev.target || !ev.target.closest(".o_button_import_xml")) {
                 return;
             }
-            if (!session.is_admin) {
+            if (!session.is_system) {
                 return;
             }
             ev.stopPropagation();
@@ -26,7 +27,13 @@ odoo.define("ssi_base_import_xml.ImportXmlButton", function (require) {
             // e.g. #action=203&model=res.partner&view_type=list
             var hash = window.location.hash.slice(1);
             var params = new URLSearchParams(hash);
-            var modelName = params.get("model") || "";
+            var modelName = params.get("model");
+            if (!modelName) {
+                // A list opened straight from an action URL has no "model"
+                // in the hash yet, so ask the action manager instead.
+                var action = webClient.action_manager.getCurrentAction();
+                modelName = (action && action.res_model) || "";
+            }
 
             // Trigger the wizard via core.bus which is handled by AbstractWebClient
             core.bus.trigger("do-action", {

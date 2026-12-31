@@ -1,0 +1,37 @@
+scenarios:
+  - name: "Import XML wizard - restricted to system administrators"
+    steps:
+      - step: "Create an access rights manager without system settings"
+        action: "create"
+        model: "res.users"
+        save_as: "erp_manager"
+        values:
+          name: "Import XML Access Manager"
+          login: "import_xml_erp_manager"
+          groups_id:
+            - [6, 0, ["REF: base.group_user", "REF: base.group_erp_manager"]]
+
+      - step: "Access rights manager cannot create the wizard"
+        action: "create"
+        model: "base_import_xml"
+        as_user: "erp_manager"
+        expect_error:
+          type: "AccessError"
+        values:
+          model_name: "res.partner"
+          file_data: "PG9kb28vPg=="
+
+      - step: "System administrator can create the wizard"
+        action: "create"
+        model: "base_import_xml"
+        as_user: "base.user_admin"
+        save_as: "wizard"
+        values:
+          model_name: "res.partner"
+          file_data: "PG9kb28vPg=="
+
+      - step: "The wizard keeps the target model"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          model_name: "res.partner"

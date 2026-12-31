@@ -18,6 +18,10 @@ class TestSsiBaseImportXml(YamlTransactionCase):
         super(TestSsiBaseImportXml, self).setUp(*args, **kwargs)
         self.obj_wizard = self.env["base_import_xml"]
 
+    def test_access(self):
+        """Only the group that owns the wizard ACL may create it."""
+        self.run_yaml_scenario("test_data_base_import_xml_access.yaml")
+
     def _encode_xml(self, xml_str):
         """Encode XML text as the value of a binary field.
 

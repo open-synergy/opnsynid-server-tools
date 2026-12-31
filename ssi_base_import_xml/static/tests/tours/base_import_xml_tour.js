@@ -6,13 +6,15 @@ odoo.define("ssi_base_import_xml.base_import_xml_tour", function (require) {
 
     var tour = require("web_tour.tour");
 
+    var XML_CONTENT =
+        '<?xml version="1.0" encoding="utf-8"?>' +
+        "<odoo><data>" +
+        '<record id="tour_import_xml_partner" model="res.partner">' +
+        '<field name="name">Tour Import XML Partner</field>' +
+        "</record>" +
+        "</data></odoo>";
+
     // IK: docs/base_import_xml/01-import-xml.md
-    //
-    // Deliberate limit: the tour stops once the dialog is open and then
-    // discards it. Flow 3-4 of the work instruction (upload the file, click
-    // Import) are outside the reach of a tour for a file upload wizard;
-    // "action_import" is covered by the unit tests in
-    // tests/test_ssi_base_import_xml.py.
     tour.register(
         "ssi_base_import_xml_base_import_xml_import_xml",
         {
@@ -36,21 +38,39 @@ odoo.define("ssi_base_import_xml.base_import_xml_tour", function (require) {
                 trigger: ".o_control_panel .o_button_import_xml",
                 extra_trigger: ".o_list_view",
             },
+            // ── Flow 3 — Upload the XML file in the dialog.
             {
-                content: "The import dialog is displayed",
-                trigger: ".o_form_view .o_field_binary_file",
+                content: "Upload the XML file",
+                trigger: ".o_field_binary_file .o_select_file_button.btn-primary",
+                run: function () {
+                    var transfer = new DataTransfer();
+                    transfer.items.add(
+                        new File([XML_CONTENT], "tour_import.xml", {
+                            type: "text/xml",
+                        })
+                    );
+                    var $input = $(".modal:visible .o_input_file");
+                    $input[0].files = transfer.files;
+                    $input.trigger("change");
+                },
+            },
+            {
+                content: "The file is attached to the dialog",
+                trigger: ".o_field_binary_file .o_clear_file_button",
                 run: function () {
                     // Assertion only.
                 },
             },
-            // Flow 3 and Flow 4 are not exercised, see the note above.
+            // ── Flow 4 — Click Import.
             {
-                content: "Close the dialog",
-                trigger: ".modal-footer button[special='cancel']",
+                content: "Click Import",
+                trigger: ".modal-footer button[name='action_import']",
             },
+            // ── Post-Condition — The result is shown in the Messages area.
             {
-                content: "The dialog is closed",
-                trigger: "body:not(:has(.modal))",
+                content: "The import result is shown",
+                trigger:
+                    ".o_field_widget[name='error_message']:contains('Created:'):contains('Updated:')",
                 run: function () {
                     // Assertion only.
                 },
