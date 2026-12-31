@@ -1,0 +1,70 @@
+# Copyright 2024 OpenSynergy Indonesia
+# Copyright 2024 PT. Simetri Sinergi Indonesia
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+# code "/" skips the unique-code check: setup is replayed per scenario.
+setup:
+  steps:
+    - step: "Create a 3 weekday duration"
+      action: "create"
+      model: "base.duration"
+      save_as: "duration"
+      values:
+        name: "Test 3 Days"
+        code: "/"
+        number_of_days: 3
+        include_weekend: false
+        include_public_holiday: false
+
+scenarios:
+  - name: "Create test.base_duration with a duration"
+    steps:
+      - step: "Create document"
+        action: "create"
+        model: "test.base_duration"
+        save_as: "document"
+        values:
+          name: "Test Doc 001"
+          code: "TBD001"
+          duration_id: "REC: duration.id"
+          date: "2024-01-01"
+      - step: "Assert duration is stored"
+        action: "assert"
+        target: "document"
+        asserts:
+          duration_id:
+            type: "m2o"
+            expected: "REC: duration"
+
+  - name: "Onchange computes date_result from duration and date"
+    steps:
+      - step: "Fill duration and date on the form"
+        action: "form"
+        model: "test.base_duration"
+        save_as: "document"
+        values:
+          duration_id: "REC: duration"
+          date: "2024-01-01"
+      - step: "Assert date_result is three weekdays after Monday"
+        action: "assert"
+        target: "document"
+        asserts:
+          date_result:
+            type: "value"
+            expected: "EVAL: date(2024, 1, 4)"
+
+  - name: "Onchange leaves date_result empty without duration"
+    steps:
+      - step: "Fill only the date on the form"
+        action: "form"
+        model: "test.base_duration"
+        save_as: "document"
+        values:
+          date: "2024-01-01"
+      - step: "Assert date_result stays empty"
+        action: "assert"
+        target: "document"
+        asserts:
+          date_result:
+            type: "value"
+            operator: "is_falsy"
