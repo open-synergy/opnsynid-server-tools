@@ -1,6 +1,6 @@
 # Copyright 2022 OpenSynergy Indonesia
 # Copyright 2022 PT. Simetri Sinergi Indonesia
-# License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 import base64
 import logging
 import re
@@ -17,7 +17,13 @@ except ImportError:
     _logger.debug("icalendar library missing. Install it via 'pip install icalendar'")
 
 
-class HrPublicHolidaysImportIcs(models.TransientModel):
+class BasePublicHolidaysImportIcsWizard(models.TransientModel):
+    """Import holiday lines from an iCalendar (``.ics``) file.
+
+    Opened from a ``base.public.holiday`` record; every ``vevent`` of the
+    uploaded file becomes one or more holiday lines of that record.
+    """
+
     _name = "base_public_holidays.import_ics_wizard"
     _description = "Import ICS"
 
@@ -27,6 +33,12 @@ class HrPublicHolidaysImportIcs(models.TransientModel):
     )
 
     def import_ics(self):
+        """Add the events of the uploaded file to the active record.
+
+        An event spanning several days yields one line per day, the end
+        date excluded. Lines are written on the ``base.public.holiday``
+        given by ``active_id`` in the context.
+        """
         ics = base64.b64decode(self.ics_file)
         lines = []
         for event in Calendar.from_ical(ics).walk("vevent"):
@@ -55,7 +67,11 @@ class HrPublicHolidaysImportIcs(models.TransientModel):
     @api.onchange(
         "ics_file_name",
     )
-    def _onchange_ics_file_name(self):
+    def onchange_ics_file_name(self):
+        """Reject a selected file whose name does not end with ``.ics``.
+
+        :raises UserError: if the file name has another extension
+        """
         if self.ics_file_name:
             if not re.match(r".*\.ics$", self.ics_file_name):
                 msg_err = _("Please select *.ics file")
