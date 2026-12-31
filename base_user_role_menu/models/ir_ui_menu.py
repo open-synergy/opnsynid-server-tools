@@ -9,6 +9,11 @@ class IrUiMenu(models.Model):
     _inherit = "ir.ui.menu"
 
     def _clear_non_role_groups(self):
+        """Remove every non-role group from the menu.
+
+        Only groups whose category is the role category of
+        ``base_user_role`` are kept in ``groups_id``.
+        """
         self.ensure_one()
         application = self.env.ref("base_user_role.ir_module_category_role")
         to_be_preserve_ids = self.groups_id.filtered(
