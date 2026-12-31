@@ -6,7 +6,7 @@ from dateutil.rrule import rruleset
 from odoo import fields, models
 
 
-class FrequencyRuleSet(models.Model):
+class FrequencySet(models.Model):
     """Group of frequency rules combined into one ``rruleset``."""
 
     _name = "frequency_set"

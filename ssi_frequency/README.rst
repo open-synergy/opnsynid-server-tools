@@ -38,6 +38,27 @@ generator of naive UTC ``datetime`` values.
 * ``interval`` must be at least 1, ``month_day`` between 1 and 31 and
   ``set_pos`` between -366 and 366; invalid data raises ``ValidationError``.
 
+Work Instruction
+================
+
+Frequency
+---------
+
+* `Create Frequency <docs/frequency/01-create.html>`_
+* `Edit Frequency <docs/frequency/02-edit.html>`_
+* `Delete Frequency <docs/frequency/03-delete.html>`_
+* `Deactivate Frequency <docs/frequency/04-deactivate.html>`_
+* `Activate Frequency <docs/frequency/05-activate.html>`_
+
+Frequency Rule Set
+------------------
+
+* `Create Frequency Rule Set <docs/frequency_set/01-create.html>`_
+* `Edit Frequency Rule Set <docs/frequency_set/02-edit.html>`_
+* `Delete Frequency Rule Set <docs/frequency_set/03-delete.html>`_
+* `Deactivate Frequency Rule Set <docs/frequency_set/04-deactivate.html>`_
+* `Activate Frequency Rule Set <docs/frequency_set/05-activate.html>`_
+
 
 Bug Tracker
 ===========

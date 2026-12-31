@@ -39,7 +39,7 @@ FREQUENCIES = {
 }
 
 
-class FrequencyRule(models.Model):
+class Frequency(models.Model):
     """Recurrence rule built on top of ``dateutil.rrule``.
 
     Each record describes one repeating pattern (interval, weekdays,

@@ -13,12 +13,14 @@
     "depends": [
         "base",
         "ssi_master_data_mixin",
+        "web_tour",
     ],
     "data": [
         "security/ir.model.access.csv",
         "menu.xml",
         "views/frequency_views.xml",
         "views/frequency_set_views.xml",
+        "views/assets.xml",
     ],
     "demo": [
         "demo/frequency_demo.xml",
