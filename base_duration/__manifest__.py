@@ -11,10 +11,12 @@
     "depends": [
         "base_public_holiday",
         "ssi_master_data_mixin",
+        "web_tour",
     ],
     "data": [
         "security/ir.model.access.csv",
         "views/base_duration_views.xml",
+        "views/assets.xml",
     ],
     "installable": True,
     "license": "AGPL-3",

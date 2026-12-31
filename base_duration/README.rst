@@ -19,6 +19,15 @@ To install this module, you need to:
 5.  Search For *Base Duration*
 6.  Install the module
 
+Work Instruction
+================
+
+* `Create Duration <docs/base_duration/01-create.html>`_
+* `Edit Duration <docs/base_duration/02-edit.html>`_
+* `Delete Duration <docs/base_duration/03-delete.html>`_
+* `Deactivate Duration <docs/base_duration/04-deactivate.html>`_
+* `Activate Duration <docs/base_duration/05-activate.html>`_
+
 Bug Tracker
 ===========
 

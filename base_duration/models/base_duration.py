@@ -9,6 +9,12 @@ from odoo import fields, models
 
 
 class BaseDuration(models.Model):
+    """Reusable definition of a duration used to compute an end date.
+
+    A record combines ``relativedelta`` offsets with a number of days,
+    optionally skipping weekends and public holidays.
+    """
+
     _name = "base.duration"
     _inherit = [
         "mixin.master_data",
@@ -63,7 +69,30 @@ class BaseDuration(models.Model):
 
     # flake8: noqa: C901
     def get_duration(self, date_value=False, country_id=False, state_id=False):
+        """Return the date obtained by applying this duration.
+
+        The ``relative_delta_*`` offsets are applied to the start date
+        first. When ``number_of_days`` is positive, that many days are then
+        counted forward. ``include_weekend`` decides whether Saturdays and
+        Sundays are counted, while ``include_public_holiday`` adds one extra
+        day for each public holiday found in the counted range.
+
+        :param date_value: start date; defaults to today in the user context.
+        :param country_id: not used by the current implementation.
+        :param state_id: not used by the current implementation.
+        :return: the resulting date.
+        :rtype: datetime.date or datetime.datetime
+        """
+
         def _get_rrule(dt_start, count, weekend):
+            """Build a daily recurrence starting at ``dt_start``.
+
+            :param dt_start: first date of the recurrence.
+            :param count: number of days to count after ``dt_start``.
+            :param weekend: whether Saturdays and Sundays are counted.
+            :return: recurrence holding ``count + 1`` occurrences.
+            :rtype: dateutil.rrule.rrule
+            """
             if weekend:
                 byweekday = (MO, TU, WE, TH, FR, SA, SU)
             else:
