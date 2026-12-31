@@ -72,6 +72,11 @@ Atribut ``<field>`` yang didukung:
 * **ref** — XML ID dari record terkait; database id-nya digunakan sebagai nilai
   (berguna untuk field Many2one).
 
+Work Instruction
+================
+
+* `Import Records from an XML File <docs/base_import_xml/index.html>`_
+
 Instalasi
 =========
 
