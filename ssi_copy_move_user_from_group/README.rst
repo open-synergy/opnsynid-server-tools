@@ -11,6 +11,13 @@ This module provides a wizard to copy or move all members of one group
 assigned to the affected users.
 
 
+Work Instruction
+================
+
+* `Copy Users From Group <docs/res_groups/index.html>`_
+* `Move Users From Group <docs/res_groups/index.html>`_
+
+
 Installation
 ============
 
