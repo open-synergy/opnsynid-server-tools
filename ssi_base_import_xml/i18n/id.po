@@ -7,15 +7,16 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/opnsynid-server-"
+"tools-14/ssi_base_import_xml/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_base_import_xml
-#: code:addons/ssi_base_import_xml/wizards/ssi_base_import_xml.py:0
+#: code:addons/ssi_base_import_xml/wizards/base_import_xml.py:0
 #, python-format
 msgid ""
 "\n"
@@ -38,7 +39,7 @@ msgid "Created on"
 msgstr ""
 
 #. module: ssi_base_import_xml
-#: code:addons/ssi_base_import_xml/wizards/ssi_base_import_xml.py:0
+#: code:addons/ssi_base_import_xml/wizards/base_import_xml.py:0
 #, python-format
 msgid "Created: %d record(s). Updated: %d record(s)."
 msgstr ""
@@ -49,7 +50,7 @@ msgid "Display Name"
 msgstr ""
 
 #. module: ssi_base_import_xml
-#: code:addons/ssi_base_import_xml/wizards/ssi_base_import_xml.py:0
+#: code:addons/ssi_base_import_xml/wizards/base_import_xml.py:0
 #, python-format
 msgid "Error parsing XML file: %s"
 msgstr ""
@@ -76,8 +77,6 @@ msgstr ""
 
 #. module: ssi_base_import_xml
 #. openerp-web
-#: code:addons/ssi_base_import_xml/static/src/xml/import_xml.xml:0
-#: code:addons/ssi_base_import_xml/static/src/xml/import_xml.xml:0
 #: code:addons/ssi_base_import_xml/static/src/xml/import_xml.xml:0
 #, python-format
 msgid "Import XML"
@@ -116,37 +115,37 @@ msgid "Model"
 msgstr ""
 
 #. module: ssi_base_import_xml
-#: code:addons/ssi_base_import_xml/wizards/ssi_base_import_xml.py:0
+#: code:addons/ssi_base_import_xml/wizards/base_import_xml.py:0
 #, python-format
 msgid "Model '%s' not found."
 msgstr ""
 
 #. module: ssi_base_import_xml
-#: code:addons/ssi_base_import_xml/wizards/ssi_base_import_xml.py:0
+#: code:addons/ssi_base_import_xml/wizards/base_import_xml.py:0
 #, python-format
 msgid "Row %d, field '%s': eval error: %s"
 msgstr ""
 
 #. module: ssi_base_import_xml
-#: code:addons/ssi_base_import_xml/wizards/ssi_base_import_xml.py:0
+#: code:addons/ssi_base_import_xml/wizards/base_import_xml.py:0
 #, python-format
 msgid "Row %d, field '%s': ref '%s' not found."
 msgstr ""
 
 #. module: ssi_base_import_xml
-#: code:addons/ssi_base_import_xml/wizards/ssi_base_import_xml.py:0
+#: code:addons/ssi_base_import_xml/wizards/base_import_xml.py:0
 #, python-format
 msgid "Row %d: %s"
 msgstr ""
 
 #. module: ssi_base_import_xml
-#: code:addons/ssi_base_import_xml/wizards/ssi_base_import_xml.py:0
+#: code:addons/ssi_base_import_xml/wizards/base_import_xml.py:0
 #, python-format
 msgid "Row %d: model '%s' not found."
 msgstr ""
 
 #. module: ssi_base_import_xml
-#: code:addons/ssi_base_import_xml/wizards/ssi_base_import_xml.py:0
+#: code:addons/ssi_base_import_xml/wizards/base_import_xml.py:0
 #, python-format
 msgid "Target model is unknown. Please reload and try again."
 msgstr ""
