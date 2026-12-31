@@ -1,0 +1,49 @@
+scenarios:
+  - name: "Copy the access groups of a user to another user"
+    steps:
+      - step: "Create the source user with an extra group"
+        action: "create"
+        model: "res.users"
+        save_as: "source"
+        context:
+          no_reset_password: true
+        values:
+          name: "Copy Access Source"
+          login: "copy_access_source@example.com"
+          groups_id:
+            - [6, 0, ["REF: base.group_user", "REF: base.group_partner_manager"]]
+
+      - step: "Create the target user"
+        action: "create"
+        model: "res.users"
+        save_as: "target"
+        context:
+          no_reset_password: true
+        values:
+          name: "Copy Access Target"
+          login: "copy_access_target@example.com"
+
+      - step: "Create the wizard for the target user"
+        action: "create"
+        model: "base.copy_user_access"
+        save_as: "wizard"
+        context:
+          active_ids: ["REC: target.id"]
+        values:
+          user_id: "REC: source.id"
+
+      - step: "Copy the access rights"
+        action: "call"
+        target: "wizard"
+        method: "copy_access_right"
+        context:
+          active_ids: ["REC: target.id"]
+
+      - step: "Assert the target has the groups of the source"
+        action: "assert"
+        target: "target"
+        asserts:
+          groups_id:
+            type: "m2m"
+            check: "exact"
+            expected_records: "REC: source.groups_id"

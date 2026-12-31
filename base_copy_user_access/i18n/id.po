@@ -52,7 +52,7 @@ msgstr "Dibuat Pada"
 #. module: base_copy_user_access
 #: model:ir.model.fields,field_description:base_copy_user_access.field_base_copy_user_access__display_name
 msgid "Display Name"
-msgstr "Nama Tempilan"
+msgstr "Nama Tampilan"
 
 #. module: base_copy_user_access
 #: model:ir.model.fields,field_description:base_copy_user_access.field_base_copy_user_access__id
@@ -62,17 +62,17 @@ msgstr "Indonesia"
 #. module: base_copy_user_access
 #: model:ir.model.fields,field_description:base_copy_user_access.field_base_copy_user_access____last_update
 msgid "Last Modified on"
-msgstr "Disunting Terakhir Pada"
+msgstr "Terakhir Diubah Pada"
 
 #. module: base_copy_user_access
 #: model:ir.model.fields,field_description:base_copy_user_access.field_base_copy_user_access__write_uid
 msgid "Last Updated by"
-msgstr "Disunting Terakhir Oleh"
+msgstr "Terakhir Diperbarui Oleh"
 
 #. module: base_copy_user_access
 #: model:ir.model.fields,field_description:base_copy_user_access.field_base_copy_user_access__write_date
 msgid "Last Updated on"
-msgstr "Dimodifikasi Terakhir Pada"
+msgstr "Terakhir Diperbarui Pada"
 
 #. module: base_copy_user_access
 #: model:ir.model.fields,field_description:base_copy_user_access.field_base_copy_user_access__user_id

@@ -7,7 +7,9 @@ from lxml import etree
 from odoo import api, fields, models
 
 
-class WizardBaseCopyUserAccess(models.TransientModel):
+class BaseCopyUserAccess(models.TransientModel):
+    """Copy the access groups of one user to the selected users."""
+
     _name = "base.copy_user_access"
     _description = "Wizard Copy User Access"
 
@@ -17,7 +19,15 @@ class WizardBaseCopyUserAccess(models.TransientModel):
     def fields_view_get(
         self, view_id=None, view_type="form", toolbar=False, submenu=False
     ):
-        res = super(WizardBaseCopyUserAccess, self).fields_view_get(
+        """Exclude the selected users from the ``user_id`` choices.
+
+        :param view_id: id of the requested view.
+        :param view_type: type of the requested view.
+        :param toolbar: whether to include the toolbar actions.
+        :param submenu: whether to include the submenu.
+        :return: the view description with the patched ``arch``.
+        """
+        res = super(BaseCopyUserAccess, self).fields_view_get(
             view_id=view_id, view_type=view_type, toolbar=toolbar, submenu=submenu
         )
         doc = etree.XML(res["arch"])
@@ -29,6 +39,12 @@ class WizardBaseCopyUserAccess(models.TransientModel):
         return res
 
     def copy_access_right(self):
+        """Replace the groups of the selected users with those of ``user_id``.
+
+        The selected users are read from ``active_ids`` in the context.
+
+        :return: the action closing the wizard dialog.
+        """
         res = []
         self.ensure_one()
 

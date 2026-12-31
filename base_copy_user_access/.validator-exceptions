@@ -1,0 +1,1 @@
+module name-wizard-tanpa-notasi-titik|wizards/base_copy_user_access.py: _name 'base.copy_user_access' memakai notasi titik -- Legacy model name; renaming it would change the XML IDs and the database table of installed databases.
