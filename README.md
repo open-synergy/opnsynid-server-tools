@@ -30,7 +30,7 @@ addon | version | maintainers | summary
 [base_user_role_menu](base_user_role_menu/) | 14.0.1.2.0 |  | Manage Menu Access Based on Roles
 [ssi_activity](ssi_activity/) | 14.0.1.0.2 |  | Activity
 [ssi_base_import_xml](ssi_base_import_xml/) | 14.0.1.3.0 |  | Import data records using XML files
-[ssi_copy_move_user_from_group](ssi_copy_move_user_from_group/) | 14.0.1.0.1 |  | Copy or move all members of one group to another group
+[ssi_copy_move_user_from_group](ssi_copy_move_user_from_group/) | 14.0.1.1.0 |  | Copy or move all members of one group to another group
 [ssi_frequency](ssi_frequency/) | 14.0.1.4.0 |  | Frequency
 [ssi_super_calendar](ssi_super_calendar/) | 14.0.1.1.3 |  | Super Calendar
 [ssi_user_group_m2m](ssi_user_group_m2m/) | 14.0.1.0.1 |  | User Group Many2many
