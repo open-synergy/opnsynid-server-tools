@@ -26,7 +26,7 @@ addon | version | maintainers | summary
 [base_custom_system_parameter](base_custom_system_parameter/) | 14.0.1.1.1 |  | Base Custom System Parameter
 [base_duration](base_duration/) | 14.0.1.3.1 |  | Base Duration
 [base_public_holiday](base_public_holiday/) | 14.0.1.3.1 |  | Base Public Holiday
-[base_user_copy_user_role](base_user_copy_user_role/) | 14.0.1.2.1 |  | Base Copy User Role
+[base_user_copy_user_role](base_user_copy_user_role/) | 14.0.1.3.0 |  | Base Copy User Role
 [base_user_role_menu](base_user_role_menu/) | 14.0.1.1.2 |  | Manage Menu Access Based on Roles
 [ssi_activity](ssi_activity/) | 14.0.1.0.2 |  | Activity
 [ssi_base_import_xml](ssi_base_import_xml/) | 14.0.1.2.1 |  | Import data records using XML files
