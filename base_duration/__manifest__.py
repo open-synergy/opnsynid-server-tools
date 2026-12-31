@@ -4,7 +4,7 @@
 # pylint: disable=locally-disabled, manifest-required-author
 {
     "name": "Base Duration",
-    "version": "14.0.1.3.1",
+    "version": "14.0.1.4.0",
     "author": "OpenSynergy Indonesia, PT. Simetri Sinergi Indonesia",
     "category": "Generic Modules/Base",
     "website": "https://simetri-sinergi.id",
