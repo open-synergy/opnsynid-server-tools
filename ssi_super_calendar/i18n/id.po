@@ -15,6 +15,22 @@ msgstr ""
 "Language: id\n"
 
 #. module: ssi_super_calendar
+#: code:addons/ssi_super_calendar/models/super_calendar.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Open source document\n"
+"Database ID: %s\n"
+"Problem: Source document is not available\n"
+"Solution: Ask an administrator or the owner of the source document\n"
+msgstr ""
+"\n"
+"Konteks: Membuka dokumen sumber\n"
+"ID Basis Data: %s\n"
+"Masalah: Dokumen sumber tidak tersedia\n"
+"Solusi: Hubungi administrator atau pemilik dokumen sumber\n"
+
+#. module: ssi_super_calendar
 #: model:ir.model.fields,field_description:ssi_super_calendar.field_super_calendar__active
 msgid "Active"
 msgstr ""

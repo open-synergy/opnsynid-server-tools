@@ -249,15 +249,18 @@ class SuperCalendar(models.Model):
         self.ensure_one()
         source = self.source_ref
         if not source:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Open source document
 Database ID: %s
 Problem: Source document is not available
 Solution: Ask an administrator or the owner of the source document
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
         return {
             "type": "ir.actions.act_window",
             "res_model": source._name,
