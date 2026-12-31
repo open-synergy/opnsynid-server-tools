@@ -84,7 +84,7 @@ odoo.define("ssi_user_group_section.res_users_tour", function (require) {
             {
                 content: "The group is listed on the tab",
                 trigger: ".tab-pane.active .o_data_row:contains(000 TOUR Other Group)",
-                extra_trigger: "body:not(:has(.modal))",
+                extra_trigger: "body:not(:has(.modal:visible))",
                 run: function () {
                     // Assertion only.
                 },
