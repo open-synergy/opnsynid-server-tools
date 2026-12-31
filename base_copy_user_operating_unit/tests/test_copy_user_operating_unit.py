@@ -10,10 +10,18 @@ from odoo.tests import tagged
 
 @tagged("post_install", "-at_install")
 class TestCopyUserOperatingUnit(YamlTransactionCase):
+    """Test the wizard copying Operating Units between users."""
+
     def test_copy_user_operating_unit(self):
+        """Run the copy Operating Unit scenarios."""
         self.run_yaml_scenario("test_data_copy_user_operating_unit.yaml")
 
     def test_fields_view_get_domain(self):
+        """Check the source user domain excludes the target users.
+
+        Pure Python because it asserts the value returned by
+        ``fields_view_get`` (P1, L-01).
+        """
         obj_user = self.env["res.users"]
         obj_wizard = self.env["base.copy_user_operating_unit"]
 

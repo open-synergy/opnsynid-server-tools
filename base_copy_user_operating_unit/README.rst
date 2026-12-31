@@ -12,6 +12,11 @@ Default Operating Unit from one user to one or many other users.
 This module creates a wizard that can be accessed via the "Action" button in
 Settings > Users > Users & Companies.
 
+Work Instruction
+================
+
+* `Copy User Operating Unit <docs/res_users/index.html>`_
+
 Installation
 ============
 

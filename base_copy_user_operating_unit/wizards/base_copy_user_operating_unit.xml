@@ -23,13 +23,9 @@
                         name="action_copy_operating_unit"
                         string="Copy"
                         type="object"
-                        class="oe_highlight"
+                        class="btn-primary"
                     />
-                    <button
-                        string="Cancel"
-                        class="btn btn-secondary"
-                        special="cancel"
-                    />
+                    <button string="Cancel" class="btn-default" special="cancel" />
                 </footer>
             </form>
         </field>

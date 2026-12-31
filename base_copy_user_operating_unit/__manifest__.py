@@ -13,10 +13,12 @@
     "depends": [
         "base_copy_user_access",
         "operating_unit",
+        "web_tour",
     ],
     "data": [
+        "security/ir_model_access/base_copy_user_operating_unit.xml",
         "wizards/base_copy_user_operating_unit.xml",
-        "security/ir.model.access.csv",
+        "templates/assets_tests.xml",
     ],
     "installable": True,
     "application": False,
