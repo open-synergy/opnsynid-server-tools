@@ -10,6 +10,14 @@ This Module allows the administrator to copy user access from one user to many u
 
 This Module created a wizard that can be access on "Action" button in Settings > Users > Users & Companies.
 
+Work Instruction
+================
+
+User
+----
+
+* `Copy User Access <docs/res_users/01-copy-user-access.html>`_
+
 Installation
 ============
 
