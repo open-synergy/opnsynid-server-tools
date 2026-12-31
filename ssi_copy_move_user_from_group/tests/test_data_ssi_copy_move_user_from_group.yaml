@@ -241,3 +241,106 @@ scenarios:
           - ["groups_id", "in", "EVAL: [registry['group_implied4'].id]"]
         save_as: "check_implied_cascade"
         expect_count: 1
+
+  - name: "Copy users — same source and destination group is rejected"
+    steps:
+      - step: "Create the group used as source and destination"
+        action: "create"
+        model: "res.groups"
+        save_as: "group_same5"
+        values:
+          name: "Same Group 5"
+      - step: "Create a member of the group"
+        action: "create"
+        model: "res.users"
+        save_as: "user5"
+        values:
+          name: "Same Group User 5"
+          login: "same_group_user5@example.com"
+          groups_id:
+            - - 4
+              - "EVAL: registry['group_same5'].id"
+      - step: "Create wizard"
+        action: "create"
+        model: "ssi_copy_move_user_from_group"
+        save_as: "wizard5"
+        values:
+          group_from_id: "EVAL: registry['group_same5'].id"
+          group_to_id: "EVAL: registry['group_same5'].id"
+      - step: "Copying within the same group is rejected"
+        action: "call"
+        target: "wizard5"
+        method: "action_copy_users"
+        expect_error:
+          type: "UserError"
+          message_contains: "Source group and destination group are the same"
+
+  - name: "Copy users — source group without members is rejected"
+    steps:
+      - step: "Create empty source group"
+        action: "create"
+        model: "res.groups"
+        save_as: "group_from6"
+        values:
+          name: "Empty Source Group 6"
+      - step: "Create destination group"
+        action: "create"
+        model: "res.groups"
+        save_as: "group_to6"
+        values:
+          name: "Empty Destination Group 6"
+      - step: "Create wizard"
+        action: "create"
+        model: "ssi_copy_move_user_from_group"
+        save_as: "wizard6"
+        values:
+          group_from_id: "EVAL: registry['group_from6'].id"
+          group_to_id: "EVAL: registry['group_to6'].id"
+      - step: "Copying from an empty group is rejected"
+        action: "call"
+        target: "wizard6"
+        method: "action_copy_users"
+        expect_error:
+          type: "UserError"
+          message_contains: "Source group has no members"
+
+  - name: "Move users — conflicting user type groups are rejected"
+    steps:
+      - step: "Create source group"
+        action: "create"
+        model: "res.groups"
+        save_as: "group_from7"
+        values:
+          name: "Portal Source Group 7"
+      - step: "Create portal user"
+        action: "create"
+        model: "res.users"
+        save_as: "user7"
+        values:
+          name: "Portal User 7"
+          login: "portal_user7@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - ["REF: base.group_portal"]
+      - step: "Add the portal user to the source group"
+        action: "write"
+        target: "group_from7"
+        values:
+          users:
+            - - 4
+              - "EVAL: registry['user7'].id"
+      - step: "Create wizard"
+        action: "create"
+        model: "ssi_copy_move_user_from_group"
+        save_as: "wizard7"
+        values:
+          group_from_id: "EVAL: registry['group_from7'].id"
+          group_to_id: "REF: base.group_user"
+      - step: "Moving a portal user to the internal group is rejected"
+        action: "call"
+        target: "wizard7"
+        method: "action_move_users"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "more than one user types"

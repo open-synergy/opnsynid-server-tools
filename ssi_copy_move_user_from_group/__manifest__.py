@@ -15,9 +15,10 @@
     "license": "AGPL-3",
     "installable": True,
     "application": False,
-    "depends": ["base"],
+    "depends": ["base", "web_tour"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir_model_access/ssi_copy_move_user_from_group.xml",
         "wizards/ssi_copy_move_user_from_group.xml",
+        "views/assets.xml",
     ],
 }
