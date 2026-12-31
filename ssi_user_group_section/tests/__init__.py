@@ -4,3 +4,6 @@
 
 from . import test_user_group_section
 from . import test_res_groups_view
+from . import test_ui_user_group_section
+from . import test_ui_ir_module_category
+from . import test_ui_res_users

@@ -21,6 +21,15 @@ class IrModuleCategory(models.Model):
     )
 
     def write(self, values):
+        """Refresh the groups view when the section assignment changes.
+
+        The arch of ``base.user_groups_view`` is generated from the section
+        of each application category, so it is rebuilt when ``section_id``
+        is written.
+
+        :param values: field values to write on the categories.
+        :return: result of the parent ``write``.
+        """
         res = super().write(values)
         if "section_id" in values:
             self.env["res.groups"]._update_user_groups_view()

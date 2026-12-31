@@ -6,23 +6,32 @@ Assertions on the generated arch of ``base.user_groups_view`` cannot be
 expressed through the declarative ``odoo-yaml-test`` action/assert DSL
 (create/write/call/assert on records) since they inspect an XML string
 produced as a side effect of ``res.groups`` CRUD. Following the same
-exception granted to onchange tests, these are plain ``TransactionCase``
-tests instead.
+exception granted to onchange tests, these are pure Python tests on the
+``YamlTransactionCase`` base class, without YAML scenarios.
 """
 import re
 
-from odoo.tests import TransactionCase, tagged
+from odoo_yaml_test import YamlTransactionCase
+
+from odoo.tests import tagged
 
 
 @tagged("post_install", "-at_install")
-class TestResGroupsView(TransactionCase):
+class TestResGroupsView(YamlTransactionCase):
+    """Test the generated arch of ``base.user_groups_view``."""
+
     def setUp(self):
+        """Keep shortcuts to the models used by the tests."""
         super().setUp()
         self.Section = self.env["user_group_section"]
         self.Category = self.env["ir.module.category"]
         self.Groups = self.env["res.groups"]
 
     def _arch(self):
+        """Return the current arch of ``base.user_groups_view``.
+
+        :return: the arch XML as a string.
+        """
         return self.env.ref("base.user_groups_view").arch
 
     def _selection_field_id_sets(self, arch):
@@ -34,6 +43,11 @@ class TestResGroupsView(TransactionCase):
         ]
 
     def test_category_without_section_excluded_from_generated_arch(self):
+        """Assert groups of a category without section are left out.
+
+        Pure Python (P1, L-01/L-02: return value of the arch generator;
+        P4, L-05: regex match on the arch string).
+        """
         category = self.Category.create({"name": "Test Category No Section"})
         group = self.Groups.create(
             {"name": "Test Group No Section", "category_id": category.id}
@@ -44,6 +58,11 @@ class TestResGroupsView(TransactionCase):
         self.assertNotIn(group.id, selection_ids)
 
     def test_selection_group_placed_under_its_section(self):
+        """Assert chained groups render under their section's separator.
+
+        Pure Python (P1, L-01/L-02: return value of the arch generator;
+        P4, L-05: regex match on the arch string).
+        """
         section = self.Section.create({"name": "Test Section Selection", "code": "/"})
         category = self.Category.create(
             {"name": "Test Category Selection", "section_id": section.id}
@@ -71,6 +90,11 @@ class TestResGroupsView(TransactionCase):
         )
 
     def test_multiple_selection_categories_not_wrapped_in_nested_group(self):
+        """Assert selection applications are not boxed in nested groups.
+
+        Pure Python (P1, L-01/L-02: return value of the arch generator;
+        P4, L-05: regex match and substring count on the arch string).
+        """
         # Two applications sharing one section must appear directly under
         # a single section separator, not each boxed in its own nested
         # <group string="..."> (core boxes selection-kind applications by
@@ -107,6 +131,11 @@ class TestResGroupsView(TransactionCase):
         self.assertIn(group_b.id, selection_ids)
 
     def test_boolean_group_placed_under_its_section(self):
+        """Assert boolean groups render under their section's separator.
+
+        Pure Python (P1, L-01/L-02: return value of the arch generator;
+        P4, L-05: substring match on the arch string).
+        """
         section = self.Section.create({"name": "Test Section Boolean", "code": "/"})
         category = self.Category.create(
             {"name": "Test Category Boolean", "section_id": section.id}
@@ -123,6 +152,11 @@ class TestResGroupsView(TransactionCase):
         self.assertIn(f'name="in_group_{group_b.id}"', arch)
 
     def test_sections_ordered_by_sequence_not_by_name(self):
+        """Assert sections are ordered by ``sequence``, not by name.
+
+        Pure Python (P1, L-01/L-02: return value of the arch generator;
+        P4, L-05: substring position in the arch string).
+        """
         section_low = self.Section.create(
             {"name": "Zzz Section Low Sequence", "code": "/", "sequence": 5}
         )
@@ -152,6 +186,11 @@ class TestResGroupsView(TransactionCase):
         )
 
     def test_section_id_write_triggers_view_update(self):
+        """Assert writing ``section_id`` regenerates the groups view arch.
+
+        Pure Python (P1, L-01/L-02: return value of the arch generator;
+        P4, L-05: regex match on the arch string).
+        """
         # A lone group in a category is classified as "selection" kind by
         # res.groups.get_groups_by_application() (order is trivially total
         # with a single element), so it is rendered as sel_groups_<id>.
