@@ -7,7 +7,13 @@ from lxml import etree
 from odoo import api, fields, models
 
 
-class WizardBaseCopyUserOperatingUnit(models.TransientModel):
+class BaseCopyUserOperatingUnit(models.TransientModel):
+    """Wizard copying the Operating Unit setup of a user to other users.
+
+    The targets are the users selected when the wizard is opened
+    (``active_ids``). The source is the user picked in the wizard.
+    """
+
     _name = "base.copy_user_operating_unit"
     _description = "Wizard Copy User Operating Unit"
 
@@ -46,7 +52,15 @@ class WizardBaseCopyUserOperatingUnit(models.TransientModel):
     def fields_view_get(
         self, view_id=None, view_type="form", toolbar=False, submenu=False
     ):
-        res = super(WizardBaseCopyUserOperatingUnit, self).fields_view_get(
+        """Exclude the target users from the source user choices.
+
+        :param view_id: id of the requested view.
+        :param view_type: type of the requested view.
+        :param toolbar: whether to include the toolbar actions.
+        :param submenu: whether to include the submenu.
+        :return: view description with a domain set on ``user_id``.
+        """
+        res = super(BaseCopyUserOperatingUnit, self).fields_view_get(
             view_id=view_id, view_type=view_type, toolbar=toolbar, submenu=submenu
         )
         doc = etree.XML(res["arch"])
@@ -58,6 +72,14 @@ class WizardBaseCopyUserOperatingUnit(models.TransientModel):
         return res
 
     def action_copy_operating_unit(self):
+        """Copy the Operating Unit setup to the selected users.
+
+        Allowed Operating Units are replaced or merged according to
+        ``allowed_ou_mode``; the Default Operating Unit is copied only when
+        the source user has one.
+
+        :return: action closing the wizard window.
+        """
         self.ensure_one()
 
         obj_user = self.env["res.users"]
