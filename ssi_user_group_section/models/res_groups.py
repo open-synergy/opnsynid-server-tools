@@ -44,6 +44,12 @@ class ResGroups(models.Model):
 
     @api.model
     def _update_user_groups_view(self):
+        """Regenerate the arch of ``base.user_groups_view``.
+
+        A dummy arch is used during install, upgrade and uninstall. The
+        view is only written when the generated arch differs from the
+        current one.
+        """
         # remove the language to avoid translations, it will be handled
         # at the view level
         self = self.with_context(lang=None)
@@ -69,6 +75,14 @@ class ResGroups(models.Model):
             view.with_context(new_context).write({"arch": xml_content})
 
     def _get_sectioned_user_groups_view_arch(self):
+        """Build the groups view arch with applications under sections.
+
+        The user type field stays at the top. Selection and boolean groups
+        are bucketed per ``user_group_section``, ordered by sequence and
+        name. Applications without a section are left out.
+
+        :return: the ``lxml`` element replacing the ``groups_id`` field.
+        """
         group_no_one = self.env.ref("base.group_no_one")
         group_employee = self.env.ref("base.group_user")
 

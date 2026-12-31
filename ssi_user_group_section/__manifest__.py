@@ -13,6 +13,7 @@
     "depends": [
         "base",
         "ssi_master_data_mixin",
+        "web_tour",
     ],
     "data": [
         "security/ir.model.access.csv",
@@ -20,5 +21,6 @@
         "views/user_group_section_views.xml",
         "views/ir_module_category_views.xml",
         "views/res_users_views.xml",
+        "templates/assets.xml",
     ],
 }

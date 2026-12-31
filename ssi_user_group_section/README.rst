@@ -27,6 +27,18 @@ To install this module, you need to:
 6.  Install the module
 
 
+Work Instruction
+================
+
+* `Create User Group Section <docs/user_group_section/index.html>`_
+* `Edit User Group Section <docs/user_group_section/index.html>`_
+* `Delete User Group Section <docs/user_group_section/index.html>`_
+* `Deactivate User Group Section <docs/user_group_section/index.html>`_
+* `Activate User Group Section <docs/user_group_section/index.html>`_
+* `Assign a Section to an Application Category <docs/ir_module_category/index.html>`_
+* `Assign Other Groups to a User <docs/res_users/index.html>`_
+
+
 Bug Tracker
 ===========
 
