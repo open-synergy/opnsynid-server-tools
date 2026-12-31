@@ -1,6 +1,6 @@
 # Copyright 2022 OpenSynergy Indonesia
 # Copyright 2022 PT. Simetri Sinergi Indonesia
-# License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 import datetime
 from datetime import date
@@ -10,6 +10,12 @@ from odoo.exceptions import UserError
 
 
 class BasePublicHoliday(models.Model):
+    """Public holiday calendar of one year, optionally for one country.
+
+    Holds the holiday lines and answers whether a given date is a public
+    holiday, taking the country and state of an employee into account.
+    """
+
     _name = "base.public.holiday"
     _description = "Public Holidays"
     _rec_name = "year"
@@ -42,6 +48,11 @@ class BasePublicHoliday(models.Model):
         "country_id",
     )
     def _check_year(self):
+        """Forbid two calendars for the same year and country.
+
+        :raises UserError: if another record has the same year and country
+        :return: ``True`` when the record is unique
+        """
         self.ensure_one()
         if self.country_id:
             domain = [
@@ -67,6 +78,7 @@ class BasePublicHoliday(models.Model):
         "country_id",
     )
     def _compute_display_name(self):
+        """Build the name from the year and, when set, the country name."""
         self.ensure_one()
         if self.country_id:
             self.display_name = "%s (%s)" % (self.year, self.country_id.name)
@@ -74,12 +86,27 @@ class BasePublicHoliday(models.Model):
             self.display_name = self.year
 
     def name_get(self):
+        """Use ``display_name`` instead of the ``year`` record name.
+
+        :return: list of ``(id, name)`` tuples
+        """
         result = []
         for rec in self:
             result.append((rec.id, rec.display_name))
         return result
 
     def _get_domain_states_filter(self, pholidays, start_dt, end_dt, employee_id=None):
+        """Build the holiday line domain for a period and an employee.
+
+        Lines without states always match; lines restricted to states
+        match only the state of the employee address.
+
+        :param pholidays: ``base.public.holiday`` recordset to search in
+        :param start_dt: first date of the period
+        :param end_dt: last date of the period
+        :param employee_id: optional ``hr.employee`` id
+        :return: search domain for ``base.public.holiday.line``
+        """
         employee = False
         if employee_id:
             employee = self.env["hr.employee"].browse(employee_id)
@@ -101,6 +128,15 @@ class BasePublicHoliday(models.Model):
     def get_holidays_list(
         self, year=None, start_dt=None, end_dt=None, employee_id=None
     ):
+        """Return the holiday lines of a year or of a date range.
+
+        :param year: calendar year, used when no date range is given
+        :param start_dt: first date of the range
+        :param end_dt: last date of the range
+        :param employee_id: optional ``hr.employee`` id used to filter by
+            the country and state of the employee address
+        :return: ``base.public.holiday.line`` recordset, possibly empty
+        """
         if not start_dt and not end_dt:
             start_dt = datetime.date(year, 1, 1)
             end_dt = datetime.date(year, 12, 31)
@@ -131,6 +167,13 @@ class BasePublicHoliday(models.Model):
 
     @api.model
     def is_public_holiday(self, selected_date, employee_id=None):
+        """Tell whether a date is a public holiday.
+
+        :param selected_date: date to look up
+        :param employee_id: optional ``hr.employee`` id used to filter by
+            the country and state of the employee address
+        :return: ``True`` if the date is a holiday, otherwise ``False``
+        """
         holidays_lines = self.get_holidays_list(
             year=selected_date.year, employee_id=employee_id
         )

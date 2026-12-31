@@ -1,12 +1,18 @@
 # Copyright 2022 OpenSynergy Indonesia
 # Copyright 2022 PT. Simetri Sinergi Indonesia
-# License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
 class BasePublicHolidayLine(models.Model):
+    """One holiday date belonging to a public holiday calendar year.
+
+    A line may be restricted to some country states; a line without
+    states applies to the whole country of its calendar year.
+    """
+
     _name = "base.public.holiday.line"
     _description = "Public Holidays Lines"
     _order = "date, name desc"
@@ -36,6 +42,11 @@ class BasePublicHolidayLine(models.Model):
         "year_id",
     )
     def _check_date_header(self):
+        """Require the line date to fall in the calendar year of its header.
+
+        :raises UserError: if the year of ``date`` differs from the year
+            of ``year_id``
+        """
         for document in self:
             if fields.Date.from_string(document.date).year != document.year_id.year:
                 msg_err = _(
@@ -50,6 +61,10 @@ class BasePublicHolidayLine(models.Model):
         "state_ids",
     )
     def _check_date_line_no_state(self):
+        """Forbid two lines without states on one date of a calendar year.
+
+        :raises UserError: if a duplicate line exists
+        """
         for document in self:
             domain = [
                 ("date", "=", document.date),
@@ -68,6 +83,11 @@ class BasePublicHolidayLine(models.Model):
         "state_ids",
     )
     def _check_date_line_with_state(self):
+        """Forbid two state-restricted lines that share a date and a state.
+
+        :raises UserError: if another line of the same date and calendar
+            year has a state in common
+        """
         for document in self:
             domain = [
                 ("date", "=", document.date),

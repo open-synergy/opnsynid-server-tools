@@ -1,0 +1,3 @@
+module nama-berkas-py-name-model|wizards/import_ics.py: _name='base_public_holidays.import_ics_wizard' menuntut berkas base_public_holidays_import_ics_wizard.py -- The inherited dotted _name is locked, so the file name stays import_ics.py.
+module name-wizard-tanpa-notasi-titik|wizards/import_ics.py: _name 'base_public_holidays.import_ics_wizard' memakai notasi titik -- Inherited _name is locked because changing it breaks XML IDs and data.
+module name-wizard-tanpa-kata-wizard|wizards/import_ics.py: _name 'base_public_holidays.import_ics_wizard' memuat kata 'wizard' -- Inherited _name is locked because changing it breaks XML IDs and data.

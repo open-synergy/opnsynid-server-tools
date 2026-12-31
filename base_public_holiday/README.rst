@@ -1,6 +1,6 @@
-.. image:: https://img.shields.io/badge/licence-LGPL--3-blue.svg
-   :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
-   :alt: License: LGPL-3
+.. image:: https://img.shields.io/badge/licence-AGPL--3-blue.svg
+   :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
+   :alt: License: AGPL-3
 
 ===================
 Base Public Holiday
@@ -8,6 +8,14 @@ Base Public Holiday
 
 This module is a combination of module "hr_public_holidays" belongs to OCA(https://github.com/OCA/hr)
 and "hr_public_holidays_ics_import" belongs to IT-Projects LLC(https://it-projects.info).
+
+Work Instruction
+================
+
+* `Create Public Holidays <docs/base_public_holiday/index.html>`_
+* `Edit Public Holidays <docs/base_public_holiday/index.html>`_
+* `Delete Public Holidays <docs/base_public_holiday/index.html>`_
+* `Import Public Holidays from an ICS File <docs/base_public_holiday/index.html>`_
 
 Installation
 ============

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- Copyright 2022 OpenSynergy Indonesia
      Copyright 2022 PT. Simetri Sinergi Indonesia
-     License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl-3.0-standalone.html). -->
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
 
     <record id="base_public_holiday_view_tree" model="ir.ui.view">
@@ -36,9 +36,19 @@
                                 colspan="4"
                             />
                         </group>
-                        <group name="public_holiday_2">
-                            <field name="line_ids" nolabel="1">
-                                <tree editable="top">
+                        <field name="line_ids" nolabel="1">
+                            <tree editable="top">
+                                <field name="date" />
+                                <field name="name" />
+                                <field
+                                    name="state_ids"
+                                    widget="many2many_tags"
+                                    domain="[('country_id','=',parent.country_id)]"
+                                />
+                                <field name="variable" />
+                            </tree>
+                            <form>
+                                <group name="public_holiday_line_1">
                                     <field name="date" />
                                     <field name="name" />
                                     <field
@@ -47,9 +57,9 @@
                                         domain="[('country_id','=',parent.country_id)]"
                                     />
                                     <field name="variable" />
-                                </tree>
-                            </field>
-                        </group>
+                                </group>
+                            </form>
+                        </field>
                     </page>
                 </notebook>
             </form>
