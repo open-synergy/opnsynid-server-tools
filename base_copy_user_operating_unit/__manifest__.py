@@ -5,7 +5,7 @@
 
 {
     "name": "Base Copy User Operating Unit",
-    "version": "14.0.1.0.1",
+    "version": "14.0.1.1.0",
     "summary": "Copy Allowed Operating Unit and Default Operating Unit from another user",
     "author": "PT. Simetri Sinergi Indonesia,OpenSynergy Indonesia",
     "category": "Generic Modules/Base",

@@ -22,7 +22,7 @@ addon | version | maintainers | summary
 [base_auth_mail_otp_admin_passkey](base_auth_mail_otp_admin_passkey/) | 14.0.1.0.2 |  | Skip the email OTP when the administrator passkey is used
 [base_auth_mail_otp_password_security](base_auth_mail_otp_password_security/) | 14.0.1.0.2 |  | Check password expiration only after the email OTP step
 [base_copy_user_access](base_copy_user_access/) | 14.0.1.1.1 |  | Copy access right from another user
-[base_copy_user_operating_unit](base_copy_user_operating_unit/) | 14.0.1.0.1 |  | Copy Allowed Operating Unit and Default Operating Unit from another user
+[base_copy_user_operating_unit](base_copy_user_operating_unit/) | 14.0.1.1.0 |  | Copy Allowed Operating Unit and Default Operating Unit from another user
 [base_custom_system_parameter](base_custom_system_parameter/) | 14.0.1.1.1 |  | Base Custom System Parameter
 [base_duration](base_duration/) | 14.0.1.3.1 |  | Base Duration
 [base_public_holiday](base_public_holiday/) | 14.0.1.3.1 |  | Base Public Holiday
