@@ -7,6 +7,7 @@ import secrets
 from datetime import timedelta
 
 from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class MailOtpTrustedDevice(models.Model):
@@ -55,6 +56,50 @@ class MailOtpTrustedDevice(models.Model):
         readonly=True,
         help="Date and time the device last skipped the OTP step.",
     )
+
+    def name_get(self):
+        """Show the user and the creation date of each record.
+
+        :return: list of ``(id, name)`` tuples
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.user_id.display_name,
+                fields.Datetime.to_string(record.create_date),
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search records by the name of their user.
+
+        A negative operator or an empty name is left to the standard search.
+
+        :param name: text typed in the many2one field
+        :param args: optional extra search domain
+        :param operator: comparison operator applied to the user name
+        :param limit: maximum number of records to return
+        :param name_get_uid: user used to check the access rights
+        :return: the ids found, as returned by ``_search``
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [("user_id.name", operator, name)]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.model
     def _hash_token(self, token):

@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class MailOtpLog(models.Model):
@@ -58,6 +59,52 @@ class MailOtpLog(models.Model):
         string="Note",
         help="Short free text with extra information about the event.",
     )
+
+    def name_get(self):
+        """Show the user, the event and the creation date of each entry.
+
+        :return: list of ``(id, name)`` tuples
+        """
+        labels = dict(self._fields["event"]._description_selection(self.env))
+        result = []
+        for record in self:
+            name = "%s - %s - %s" % (
+                record.user_id.display_name,
+                labels.get(record.event),
+                fields.Datetime.to_string(record.create_date),
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search records by the name of their user.
+
+        A negative operator or an empty name is left to the standard search.
+
+        :param name: text typed in the many2one field
+        :param args: optional extra search domain
+        :param operator: comparison operator applied to the user name
+        :param limit: maximum number of records to return
+        :param name_get_uid: user used to check the access rights
+        :return: the ids found, as returned by ``_search``
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [("user_id.name", operator, name)]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.model
     def _add_log(self, user, challenge, event, note=False):

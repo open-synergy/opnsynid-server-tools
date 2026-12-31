@@ -219,3 +219,58 @@ class TestMailOtpModel(YamlTransactionCase):
             self.env["mail.mail"].search([("body_html", "ilike", "777777")])
         )
         self.assertFalse(self.env["mail.message"].search([("body", "ilike", "777777")]))
+
+    def _assert_display_and_search(self, record, expected):
+        """Assert the display name and the many2one search of a record.
+
+        :param record: record owned by the internal user
+        :param expected: expected display name of the record
+        """
+        self.assertEqual(record.name_get(), [(record.id, expected)])
+        found = record.name_search(self.internal.name)
+        self.assertIn(record.id, [item[0] for item in found])
+        other = record.name_search(self.portal.name)
+        self.assertNotIn(record.id, [item[0] for item in other])
+
+    def test_challenge_display_name_and_search(self):
+        """Assert how a challenge is shown and searched.
+
+        Pure Python - trigger P1 (L-01: the ``call`` action discards the
+        return value of ``name_get`` and ``name_search``).
+        """
+        challenge = self.Challenge.create({"user_id": self.internal.id})
+        expected = "%s - %s" % (
+            self.internal.display_name,
+            fields.Datetime.to_string(challenge.create_date),
+        )
+        self._assert_display_and_search(challenge, expected)
+
+    def test_log_display_name_and_search(self):
+        """Assert how a log entry is shown and searched.
+
+        Pure Python - trigger P1 (L-01: the ``call`` action discards the
+        return value of ``name_get`` and ``name_search``).
+        """
+        log = self.env["mail_otp_log"].create(
+            {"user_id": self.internal.id, "event": "sent"}
+        )
+        expected = "%s - Code Sent - %s" % (
+            self.internal.display_name,
+            fields.Datetime.to_string(log.create_date),
+        )
+        self._assert_display_and_search(log, expected)
+
+    def test_trusted_device_display_name_and_search(self):
+        """Assert how a trusted device is shown and searched.
+
+        Pure Python - trigger P1 (L-01: the ``call`` action discards the
+        return value of ``name_get`` and ``name_search``).
+        """
+        device = self.env["mail_otp_trusted_device"].create(
+            {"user_id": self.internal.id, "token_hash": "token-hash"}
+        )
+        expected = "%s - %s" % (
+            self.internal.display_name,
+            fields.Datetime.to_string(device.create_date),
+        )
+        self._assert_display_and_search(device, expected)
