@@ -2,58 +2,35 @@
 # Copyright 2024 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from datetime import date
+
+from odoo_yaml_test import YamlTransactionCase
+
 from odoo.tests import tagged
-from odoo.tests.common import TransactionCase
 
 
 @tagged("post_install", "-at_install")
-class TestTestBaseDuration(TransactionCase):
-    def setUp(self, *args, **kwargs):
-        super(TestTestBaseDuration, self).setUp(*args, **kwargs)
-        self.obj_duration = self.env["base.duration"]
-        self.obj_test = self.env["test.base_duration"]
+class TestTestBaseDuration(YamlTransactionCase):
+    """Scenario tests for ``test.base_duration``."""
 
-    def _create_duration(self, name, code, number_of_days):
-        return self.obj_duration.create(
+    def test_test_base_duration(self):
+        """Run the create and onchange scenarios of ``test.base_duration``."""
+        self.run_yaml_scenario("test_data_test_base_duration.yaml")
+
+    def test_get_duration_no_days(self):
+        """Assert a zero-day duration returns the input date unchanged.
+
+        Pure Python - trigger P1 (L-01: the ``call`` action discards the
+        return value, so YAML cannot assert it).
+        """
+        duration = self.env["base.duration"].create(
             {
-                "name": name,
-                "code": code,
-                "number_of_days": number_of_days,
+                "name": "Zero Days",
+                "code": "/",
+                "number_of_days": 0,
                 "include_weekend": False,
                 "include_public_holiday": False,
             }
         )
-
-    def test_create_test_base_duration(self):
-        """Test creating test.base_duration record."""
-        duration = self._create_duration("Test 5 Days", "T5D", 5)
-        record = self.obj_test.create(
-            {
-                "name": "Test Doc 001",
-                "code": "TBD001",
-                "duration_id": duration.id,
-                "date": "2024-01-01",
-            }
-        )
-        self.assertIsNotNone(record)
-        self.assertEqual(record.duration_id.id, duration.id)
-
-    def test_onchange_date_result(self):
-        """Test that onchange_date_result computes date_result."""
-        duration = self._create_duration("Test 3 Days", "T3D", 3)
-        record = self.obj_test.new(
-            {
-                "name": "Test Doc 002",
-                "code": "TBD002",
-                "duration_id": duration.id,
-                "date": "2024-01-01",
-            }
-        )
-        record.onchange_date_result()
-        self.assertIsNotNone(record.date_result)
-
-    def test_get_duration_no_days(self):
-        """Test get_duration when number_of_days is 0."""
-        duration = self._create_duration("Zero Days", "ZD", 0)
-        result = duration.get_duration(date_value="2024-03-15")
-        self.assertIsNotNone(result)
+        result = duration.get_duration(date_value=date(2024, 3, 15))
+        self.assertEqual(result, date(2024, 3, 15))
