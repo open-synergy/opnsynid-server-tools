@@ -7,12 +7,13 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/opnsynid-server-"
+"tools-14/ssi_super_calendar/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_super_calendar
 #: code:addons/ssi_super_calendar/models/super_calendar.py:0
@@ -77,8 +78,8 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_super_calendar.field_super_calendar__res_id
 msgid ""
 "Database ID of the source document in the source model. Only administrators "
-"can read it directly; other users get the ``Source Document`` reference when"
-" they can read the source."
+"can read it directly; other users get the ``Source Document`` reference when "
+"they can read the source."
 msgstr ""
 
 #. module: ssi_super_calendar
@@ -128,7 +129,6 @@ msgstr ""
 
 #. module: ssi_super_calendar
 #: code:addons/ssi_super_calendar/models/super_calendar.py:0
-#: code:addons/ssi_super_calendar/models/super_calendar.py:0
 #, python-format
 msgid "Not available"
 msgstr ""
@@ -166,8 +166,8 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_super_calendar.field_super_calendar__name
 msgid ""
 "Raw label of the busy period. Only administrators can read it directly; "
-"other users see the label through the display name, which hides it when they"
-" cannot read the source document."
+"other users see the label through the display name, which hides it when they "
+"cannot read the source document."
 msgstr ""
 
 #. module: ssi_super_calendar
@@ -218,8 +218,8 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_super_calendar.field_super_calendar__res_model
 msgid ""
 "Technical name of the model that owns the source document. Only "
-"administrators can read it directly; other users get the ``Source Document``"
-" reference when they can read the source."
+"administrators can read it directly; other users get the ``Source Document`` "
+"reference when they can read the source."
 msgstr ""
 
 #. module: ssi_super_calendar
