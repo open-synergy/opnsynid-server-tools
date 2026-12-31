@@ -113,3 +113,34 @@ scenarios:
             check: "exact"
             expected_records:
               - "REC: group_role"
+  - name: "Menu - Write With Removal Disabled Keeps Non-Role Groups"
+    steps:
+      - step: "Put a role and a non-role group on the menu without clearing"
+        action: "write"
+        target: "menu"
+        context:
+          remove_non_role_groups: false
+        values:
+          groups_id:
+            - [
+                6,
+                0,
+                ["EVAL: registry['group_role'].id", "EVAL: registry['group_plain'].id"],
+              ]
+      - step: "Write the name with removal disabled"
+        action: "write"
+        target: "menu"
+        context:
+          remove_non_role_groups: false
+        values:
+          name: "Test Menu Groups Renamed"
+      - step: "Both groups are still there"
+        action: "assert"
+        target: "menu"
+        asserts:
+          groups_id:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: group_role"
+              - "REC: group_plain"

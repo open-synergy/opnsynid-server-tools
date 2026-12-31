@@ -16,6 +16,11 @@ Key Features:
 4. Override write on ir.ui.menu so that only accept groups with application == User Roles. \
    This will prevent additional module to add groups into ir.ui.menu
 
+Work Instruction
+================
+
+* `Set Menu Role Groups <docs/ir_ui_menu/index.html>`_
+
 Installation
 ============
 
