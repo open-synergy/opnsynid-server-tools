@@ -54,3 +54,23 @@ scenarios:
           value:
             type: "value"
             expected: "value2"
+
+  - name: "Base Custom System Parameter - Reject duplicate key"
+    steps:
+      - step: "Create the first parameter"
+        action: "create"
+        model: "base.custom_system_parameter"
+        save_as: "first"
+        values:
+          key: "test.param.duplicate"
+          value: "first"
+
+      - step: "Creating a parameter with the same key is rejected"
+        action: "create"
+        model: "base.custom_system_parameter"
+        values:
+          key: "test.param.duplicate"
+          value: "second"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Key must be unique"
