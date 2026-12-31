@@ -126,3 +126,49 @@ class TestSsiBaseImportXml(YamlTransactionCase):
         )
         wizard.action_import()
         self.assertIn("unknown", wizard.error_message)
+
+    def test_import_default_model_name_from_context(self):
+        """Test the target model taken from the ``default_model_name`` context.
+
+        Pure Python -- trigger P10 (L-11: ``EVAL:`` cannot import
+        ``base64`` to encode the XML file of the fixture).
+        """
+        xml_content = """<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="test_partner_xml_default_ctx" model="res.partner">
+            <field name="name">Context XML Import Partner</field>
+        </record>
+    </data>
+</odoo>"""
+        wizard = self.obj_wizard.with_context(default_model_name="res.partner").create(
+            {
+                "file_data": self._encode_xml(xml_content),
+                "file_name": "test_context.xml",
+            }
+        )
+        wizard.action_import()
+        self.assertIn("Created: 1", wizard.error_message)
+
+    def test_import_active_model_from_context(self):
+        """Test the target model taken from the ``active_model`` context.
+
+        Pure Python -- trigger P10 (L-11: ``EVAL:`` cannot import
+        ``base64`` to encode the XML file of the fixture).
+        """
+        xml_content = """<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="test_partner_xml_active_ctx" model="res.partner">
+            <field name="name">Context XML Import Partner</field>
+        </record>
+    </data>
+</odoo>"""
+        wizard = self.obj_wizard.with_context(active_model="res.partner").create(
+            {
+                "file_data": self._encode_xml(xml_content),
+                "file_name": "test_context.xml",
+            }
+        )
+        wizard.action_import()
+        self.assertIn("Created: 1", wizard.error_message)
