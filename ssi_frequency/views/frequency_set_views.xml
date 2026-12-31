@@ -44,9 +44,9 @@
                     <field name="buffer_early" />
                     <field name="buffer_late" />
                 </xpath>
-                <xpath expr="//group[@name='group_1']" position="after">
-                    <group name="group_2" string="Frequency Rules">
-                        <field name="fsm_frequency_ids" widget="many2many" nolabel="1">
+                <xpath expr="//page[@name='note']" position="before">
+                    <page name="frequency_rule" string="Frequency Rules">
+                        <field name="fsm_frequency_ids" widget="many2many">
                             <tree>
                                 <field name="code" />
                                 <field name="name" />
@@ -55,7 +55,7 @@
                                 <field name="is_exclusive" />
                             </tree>
                         </field>
-                    </group>
+                    </page>
                 </xpath>
             </data>
         </field>

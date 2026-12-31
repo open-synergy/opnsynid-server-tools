@@ -4,3 +4,5 @@
 
 from . import test_ssi_frequency
 from . import test_ssi_frequency_rrule
+from . import test_ui_frequency
+from . import test_ui_frequency_set

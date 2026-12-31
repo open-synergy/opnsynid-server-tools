@@ -219,7 +219,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_frequency.field_frequency_set__fsm_frequency_ids
 #: model_terms:ir.ui.view,arch_db:ssi_frequency.frequency_set_view_form
 msgid "Frequency Rules"
-msgstr ""
+msgstr "Aturan Frekuensi"
 
 #. module: ssi_frequency
 #: model:ir.model.fields,field_description:ssi_frequency.field_frequency__fr
