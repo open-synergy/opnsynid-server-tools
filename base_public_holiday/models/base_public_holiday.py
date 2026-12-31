@@ -53,24 +53,18 @@ class BasePublicHoliday(models.Model):
         :raises UserError: if another record has the same year and country
         :return: ``True`` when the record is unique
         """
-        self.ensure_one()
-        if self.country_id:
+        for record in self:
             domain = [
-                ("year", "=", self.year),
-                ("country_id", "=", self.country_id.id),
-                ("id", "!=", self.id),
+                ("year", "=", record.year),
+                ("country_id", "=", record.country_id.id),
+                ("id", "!=", record.id),
             ]
-        else:
-            domain = [
-                ("year", "=", self.year),
-                ("country_id", "=", False),
-                ("id", "!=", self.id),
-            ]
-        if self.search_count(domain):
-            msg_err = _(
-                "You can't create duplicate public holiday " "per year and/or country"
-            )
-            raise UserError(msg_err)
+            if record.search_count(domain):
+                msg_err = _(
+                    "You can't create duplicate public holiday "
+                    "per year and/or country"
+                )
+                raise UserError(msg_err)
         return True
 
     @api.depends(
@@ -79,11 +73,11 @@ class BasePublicHoliday(models.Model):
     )
     def _compute_display_name(self):
         """Build the name from the year and, when set, the country name."""
-        self.ensure_one()
-        if self.country_id:
-            self.display_name = "%s (%s)" % (self.year, self.country_id.name)
-        else:
-            self.display_name = self.year
+        for record in self:
+            if record.country_id:
+                record.display_name = "%s (%s)" % (record.year, record.country_id.name)
+            else:
+                record.display_name = record.year
 
     def name_get(self):
         """Use ``display_name`` instead of the ``year`` record name.
